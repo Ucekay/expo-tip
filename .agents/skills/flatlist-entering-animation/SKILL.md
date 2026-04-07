@@ -86,7 +86,7 @@ The first time a new item mounts, `isNew` is `true` (not in the set), so it anim
 ## Complete Example
 
 ```tsx
-import Animated, { FadeIn } from "react-native-reanimated";
+import Animated, { FadeIn, LinearTransition } from "react-native-reanimated";
 import React, { useCallback, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
@@ -134,6 +134,7 @@ export default function ListScreen() {
         keyExtractor={(item) => String(item.id)}
         renderItem={renderItem}
         contentContainerStyle={{ paddingTop: 60, paddingBottom: 100 }}
+        itemLayoutAnimation={LinearTransition}
       />
       <Pressable onPress={addItem} className="mx-4 mb-6 rounded-xl bg-blue-500 px-4 py-3">
         <Text className="text-center text-base font-semibold text-white">+ Add Item</Text>
