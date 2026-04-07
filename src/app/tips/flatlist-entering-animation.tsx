@@ -107,6 +107,7 @@ export default function FlatlistEnteringAnimationScreen() {
         renderItem={renderItem}
         itemLayoutAnimation={LinearTransition}
         alignItemsAtEnd
+        initialScrollAtEnd
         maintainScrollAtEnd={{ animated: true }}
         maintainScrollAtEndThreshold={0.1}
       />

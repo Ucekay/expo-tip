@@ -25,7 +25,7 @@ Use a `useRef` holding a `Set` to track which item IDs have already animated. Wh
 ### Step 1: Initialize the Set with existing item IDs
 
 ```tsx
-import { useRef, useCallback, useState } from 'react';
+import { useRef, useCallback, useState } from "react";
 
 interface ListItem {
   id: number;
@@ -52,15 +52,9 @@ function MyScreen() {
 ### Step 2: Create a row component with conditional animation
 
 ```tsx
-import Animated, { FadeIn } from 'react-native-reanimated';
+import Animated, { FadeIn } from "react-native-reanimated";
 
-function AnimatedRow({
-  item,
-  isNew,
-}: {
-  item: ListItem;
-  isNew: boolean;
-}) {
+function AnimatedRow({ item, isNew }: { item: ListItem; isNew: boolean }) {
   return (
     <Animated.View entering={isNew ? FadeIn : undefined}>
       <View className="mx-4 mb-2 rounded-2xl bg-white px-4 py-4 shadow-sm">
@@ -74,14 +68,11 @@ function AnimatedRow({
 ### Step 3: Determine `isNew` in renderItem and track the ID
 
 ```tsx
-const renderItem = useCallback(
-  ({ item }: { item: ListItem }) => {
-    const isNew = !animatedIds.current.has(item.id);
-    if (isNew) animatedIds.current.add(item.id);
-    return <AnimatedRow item={item} isNew={isNew} />;
-  },
-  []
-);
+const renderItem = useCallback(({ item }: { item: ListItem }) => {
+  const isNew = !animatedIds.current.has(item.id);
+  if (isNew) animatedIds.current.add(item.id);
+  return <AnimatedRow item={item} isNew={isNew} />;
+}, []);
 ```
 
 The first time a new item mounts, `isNew` is `true` (not in the set), so it animates and gets added to the set. When that item is recycled and re-mounts, it's already in the set, so `isNew` is `false` and no animation plays.
@@ -89,19 +80,15 @@ The first time a new item mounts, `isNew` is `true` (not in the set), so it anim
 ### Step 4: Use with Animated.FlatList
 
 ```tsx
-<Animated.FlatList
-  data={items}
-  keyExtractor={(item) => String(item.id)}
-  renderItem={renderItem}
-/>
+<Animated.FlatList data={items} keyExtractor={(item) => String(item.id)} renderItem={renderItem} />
 ```
 
 ## Complete Example
 
 ```tsx
-import Animated, { FadeIn } from 'react-native-reanimated';
-import React, { useCallback, useRef, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import Animated, { FadeIn } from "react-native-reanimated";
+import React, { useCallback, useRef, useState } from "react";
+import { Pressable, Text, View } from "react-native";
 
 interface ListItem {
   id: number;
@@ -115,13 +102,7 @@ const INITIAL_ITEMS = Array.from({ length: 5 }, (_, i) => ({
 
 let nextId = INITIAL_ITEMS.length;
 
-function AnimatedRow({
-  item,
-  isNew,
-}: {
-  item: ListItem;
-  isNew: boolean;
-}) {
+function AnimatedRow({ item, isNew }: { item: ListItem; isNew: boolean }) {
   return (
     <Animated.View entering={isNew ? FadeIn : undefined}>
       <View className="mx-4 mb-2 rounded-2xl bg-white px-4 py-4 shadow-sm">
@@ -140,14 +121,11 @@ export default function ListScreen() {
     setItems((prev) => [{ id: newId, label: `Item ${newId}` }, ...prev]);
   }, []);
 
-  const renderItem = useCallback(
-    ({ item }: { item: ListItem }) => {
-      const isNew = !animatedIds.current.has(item.id);
-      if (isNew) animatedIds.current.add(item.id);
-      return <AnimatedRow item={item} isNew={isNew} />;
-    },
-    []
-  );
+  const renderItem = useCallback(({ item }: { item: ListItem }) => {
+    const isNew = !animatedIds.current.has(item.id);
+    if (isNew) animatedIds.current.add(item.id);
+    return <AnimatedRow item={item} isNew={isNew} />;
+  }, []);
 
   return (
     <View className="flex-1 bg-white">
@@ -169,5 +147,4 @@ export default function ListScreen() {
 
 - Use `memo()` on row components when lists are large (>50 items) — pass only primitive props
 - Hoist `renderItem` with `useCallback` to avoid re-renders from parent state changes
-- Keep the `entering` animation lightweight — use only transform/opacity (GPU-composited properties)
 - `keyExtractor` must return a stable, unique string per item (not the index)
