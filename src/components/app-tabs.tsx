@@ -28,6 +28,11 @@ export default function AppTabs() {
           renderingMode="template"
         />
       </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="tips">
+        <NativeTabs.Trigger.Label>Tips</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="lightbulb" md="tips_and_updates" />
+      </NativeTabs.Trigger>
     </NativeTabs>
   );
 }
